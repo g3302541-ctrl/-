@@ -1,125 +1,140 @@
 messages:
-  prefix: "&dGhostCandy &8» &r"
-  no-permission: "&cУ вас нет прав на это действие."
-  player-only: "&cЭта команда доступна только игроку."
-  usage: "&7Использование: &f/egg &7или &f/egg give <игрок> <common|rare|mythic|legendary|pickaxe> [количество]"
-  player-not-found: "&cИгрок должен быть в сети."
-  invalid-type: "&cНеизвестный тип. Используйте common, rare, mythic, legendary или pickaxe."
-  invalid-amount: "&cКоличество должно быть от 1 до 64."
-  given: "&aЯйцо выдано игроку &f%player%&a."
-  pickaxe-unlocked: "&aВиртуальная кирка разблокирована игроку &f%player%&a."
-  pickaxe-taken: "&eВиртуальная кирка отозвана у игрока &f%player%&e."
-  virtual-pickaxe-ready: "&aЗолотая кирка разблокирована виртуально! Откройте &f/egg&a."
-  legacy-pickaxe-migrated: "&aСтарая кирка перенесена в виртуальное хранилище. Предмет удалён из инвентаря."
-  inventory-full: "&eИнвентарь заполнен: лишний предмет выброшен рядом с вами."
-  reloaded: "&aНастройки GhostCandyEggs перезагружены."
-  no-eggs: "&cУ вас нет такого яйца. Купите его в разделе яиц магазина."
-  need-pickaxe: "&cСначала разблокируйте золотую кирку в магазине. Она виртуальная и не занимает место в инвентаре."
-  ecopets-missing: "&cEcoPets не найден или выключен. Открытие временно недоступно."
-  pet-config-missing: "&cНе найден конфиг питомца &f%pet%&c в plugins/EcoPets/pets/. Яйцо не списано."
-  opening: "&dЯйцо раскрывается..."
-  no-rewards: "&cВ этом яйце больше нет неоткрытых питомцев. Яйцо не потрачено."
-  grant-failed: "&cEcoPets не принял команду выдачи. Яйцо не списано; проверьте консоль."
-  reward: "&aПитомец &f%pet% &aвыдан! Он доступен в меню &f/pets&a."
-  no-pending-reward: "&cСейчас нет питомца, которого можно забрать."
-  pet-already-claimed: "&eЭтот питомец уже был получен через GhostCandyEggs."
-  already-opening: "&eВы уже открываете яйцо."
-  key-status-yes: "&aВиртуальная кирка разблокирована — можно открывать яйца."
-  key-status-no: "&cВиртуальная кирка не разблокирована. Купите её в магазине."
-  pending-reward-on-join: "&dУ вас осталось незабранное яйцо. Напишите &f/egg&d, чтобы забрать питомца."
-
+  prefix: '&dGhostCandy &8» &r'
+  no-permission: '&cУ вас нет прав на это действие.'
+  player-only: '&cЭта команда доступна только игроку.'
+  usage: '&7Использование: &f/egg &7или &f/egg give <игрок> <common|rare|mythic|legendary|pickaxe> [количество]'
+  player-not-found: '&cИгрок должен быть в сети.'
+  invalid-type: '&cНеизвестный тип. Используйте common, rare, mythic, legendary или pickaxe.'
+  invalid-amount: '&cКоличество должно быть от 1 до 64.'
+  given-eggs: '&aЯйца выданы игроку &f%player%&a: &f%amount% x %type%&a.'
+  given-keys: '&aИгроку &f%player% &aдобавлено &f%amount% &aвиртуальных ключей. Всего: &f%total%&a.'
+  taken-keys: '&eУ игрока &f%player% &eснято &f%amount% &eключей. Осталось: &f%total%&e.'
+  virtual-key-added: '&aВиртуальный золотой ключ добавлен. Сейчас ключей: &f%amount%&a.'
+  legacy-pickaxe-migrated: '&aСтарый предмет-кирка удалён и перенесён в виртуальные ключи. Ключей: &f%amount%&a.'
+  inventory-full: '&eИнвентарь заполнен: яйцо выброшено рядом с вами.'
+  reloaded: '&aНастройки GhostCandyEggs перезагружены.'
+  version: '&7Загружена версия &d%version%&7.'
+  no-eggs: '&cУ вас нет такого яйца. Купите его в магазине или получите командой.'
+  need-key: '&cУ вас нет виртуального ключа. Купите кирку в магазине: она добавляет один заряд.'
+  ecopets-missing: '&cEcoPets не найден или выключен. Открытие временно недоступно.'
+  pet-config-missing: '&cНе найден файл питомца &f%pet%. Плагин должен установить его при запуске. Проверьте plugins/EcoPets/pets/
+    и консоль.'
+  opening: '&dЯйцо раскрывается...'
+  all-pets-unlocked: '&eОба питомца этого яйца уже получены. Яйцо и виртуальный ключ не потрачены.'
+  all-pet-configs-missing: '&cДля этого яйца не найдено ни одного конфига питомца в EcoPets/pets/. Ничего не списано.'
+  grant-failed: '&cEcoPets не принял команду выдачи. Яйцо и ключ не потрачены; проверьте консоль.'
+  reward: '&aПитомец &f%pet% &aдобавлен в EcoPets! Откройте &f/pets&a.'
+  no-pending-reward: '&cСейчас нет питомца, которого можно забрать.'
+  already-opening: '&eВы уже открываете яйцо.'
+  pending-reward-on-join: '&dУ вас есть незабранный питомец. Напишите &f/egg&d.'
+  pending-key-missing: '&cНе найден виртуальный ключ. Заберите ключ командой администратора; яйцо пока не списано.'
+  key-status: '&eВиртуальных ключей: &f%amount%&e. Каждый ключ открывает одно яйцо.'
+  egg-stats: '&7В инвентаре этого яйца: &f%amount%'
+  status-eggs: '&7Яйца: &fобычное %common% &8| &fредкое %rare% &8| &fмифическое %mythic% &8| &fлегендарное %legendary%&7.
+    Виртуальных ключей: &d%keys%'
+  some-pet-configs-missing: '&cДля этого яйца не хватает одного или нескольких YAML-файлов питомцев. Проверьте plugins/EcoPets/pets/.'
+  status-pets: '&7EcoPets включён: &f%ecopets%&7. Отсутствующие конфиги питомцев: &f%missing%&7.'
 items:
-  pickaxe-name: "&6Золотая кирка для яиц"
-  no-pickaxe-name: "&cКирка не разблокирована"
-  no-pickaxe-lore:
-    - "&7Купите золотую кирку в магазине."
-    - "&7Она будет храниться виртуально."
-  info-name: "&dКак открыть яйцо"
+  pickaxe-name: '&6Золотая кирка &8(виртуальный ключ)'
+  info-name: '&dКак открыть яйцо'
   info-lore:
-    - "&7Купите яйцо и виртуальную кирку."
-    - "&7Яйца хранятся в инвентаре."
-    - "&7Кирка хранится в данных игрока."
-    - "&7Откройте яйцо через это меню."
-    - "&7Анимация разбития проигрывается здесь."
-    - "&7После неё нажмите «Забрать питомца»."
-  close-name: "&cЗакрыть"
-
+  - '&7Яйца хранятся в вашем инвентаре.'
+  - '&7Кирка — виртуальный ключ, не предмет.'
+  - '&7Один ключ открывает одно яйцо.'
+  - '&7Нажмите на яйцо, чтобы начать анимацию.'
+  - '&7После анимации нажмите «Забрать питомца».'
+  close-name: '&cЗакрыть меню'
+  key-locked-name: '&cВИРТУАЛЬНЫЙ КЛЮЧ НЕ КУПЛЕН'
+  key-ready-name: '&6&lЗОЛОТАЯ КИРКА &8(ВИРТУАЛЬНО)'
+  header-name: '&d&lGHOSTCANDY &f&lEGGS'
+  header-lore:
+  - '&7Выберите яйцо, которое хотите открыть.'
+  - '&7Каждое открытие требует один виртуальный ключ.'
 gui:
-  title: "&8GhostCandy &7| &dЯйца питомцев"
+  title: '&8GhostCandy &7| &d&lЯЙЦА ПИТОМЦЕВ'
+  size: 54
   egg-slots:
-    common: 19
-    rare: 21
-    mythic: 23
-    legendary: 25
-  pickaxe-slot: 31
-  info-slot: 40
-  close-slot: 49
+    common: 20
+    rare: 22
+    mythic: 24
+    legendary: 26
+  pickaxe-slot: 40
+  info-slot: 49
+  close-slot: 53
   background-material: BLACK_STAINED_GLASS_PANE
-
+  trim-material: PURPLE_STAINED_GLASS_PANE
+  item-models:
+    common: ghostcandy:shop_egg_common
+    rare: ghostcandy:shop_egg_rare
+    mythic: ghostcandy:shop_egg_mythic
+    legendary: ghostcandy:shop_egg_legendary
+    pickaxe: ghostcandy:shop_egg_pickaxe
+  header-slot: 4
 hatch-gui:
-  title: "&8GhostCandy &7| &dВскрытие яйца"
-  egg-name: "&dЯйцо раскрывается..."
-
+  title: '&8GhostCandy &7| &d&lВСКРЫТИЕ ЯЙЦА'
+  frame-slot: 13
+  frame-name: '&dЯйцо трескается...'
+  frame-lore:
+  - '&7Подождите немного.'
+  - '&8Анимация проигрывается прямо здесь.'
+  duration-ticks: 44
+  frame-interval-ticks: 4
+  size: 27
 result-gui:
-  title: "&8GhostCandy &7| &aВаш питомец"
+  title: '&8GhostCandy &7| &a&lВАШ ПИТОМЕЦ'
+  pet-slot: 13
   claim-slot: 22
-  claim-name: "&a&lЗАБРАТЬ ПИТОМЦА"
+  claim-name: '&a&lЗАБРАТЬ ПИТОМЦА'
   claim-lore:
-    - "&7Нажмите, чтобы добавить питомца в EcoPets."
-    - "&7После успешной выдачи яйцо будет списано."
-
-animation:
-  # Текстура в ресурс-паке анимируется сама; плагин держит GUI открытым до reveal.
-  duration-ticks: 64
-
+  - '&7Нажмите, чтобы добавить питомца в EcoPets.'
+  - '&7После успешной выдачи яйцо и ключ будут списаны.'
+  size: 27
+  info-slot: 18
+pets:
+  rewards:
+    common:
+    - tiger
+    - skeleton
+    rare:
+    - blaze
+    - sea_serpent
+    mythic:
+    - ravager
+    - vampire
+    legendary:
+    - mancubus
+    - ghost_wisp
 tiers:
   common:
-    menu-item-model: "ghostcandy:eggmenu_egg_common"
-    display-name: "&fОбычное яйцо"
-    item-model: "ghostcandy:pet_egg_common"
+    display-name: '&fОбычное яйцо'
+    item-model: ghostcandy:pet_egg_common
     contents-lore:
-      - "&7Внутри: Снежный тигр и Костяной лучник."
-      - "&7Питомцы открываются по очереди: сначала первый, затем второй."
-    rewards:
-      - tiger
-      - skeleton
+    - '&7Внутри: Снежный тигр и Костяной лучник.'
+    - '&7Открывается за один виртуальный ключ.'
   rare:
-    menu-item-model: "ghostcandy:eggmenu_egg_rare"
-    display-name: "&bРедкое яйцо"
-    item-model: "ghostcandy:pet_egg_rare"
+    display-name: '&bРедкое яйцо'
+    item-model: ghostcandy:pet_egg_rare
     contents-lore:
-      - "&7Внутри: Пламенный дух и Морской змей."
-      - "&7Питомцы открываются по очереди: сначала первый, затем второй."
-    rewards:
-      - blaze
-      - sea_serpent
+    - '&7Внутри: Пламенный дух и Морской змей.'
+    - '&7Открывается за один виртуальный ключ.'
   mythic:
-    menu-item-model: "ghostcandy:eggmenu_egg_mythic"
-    display-name: "&dМифическое яйцо"
-    item-model: "ghostcandy:pet_egg_mythic"
+    display-name: '&dМифическое яйцо'
+    item-model: ghostcandy:pet_egg_mythic
     contents-lore:
-      - "&7Внутри: Каменный громила и Алый вампир."
-      - "&7Питомцы открываются по очереди: сначала первый, затем второй."
-    rewards:
-      - ravager
-      - vampire
+    - '&7Внутри: Каменный громила и Алый вампир.'
+    - '&7Открывается за один виртуальный ключ.'
   legendary:
-    menu-item-model: "ghostcandy:eggmenu_egg_legendary"
-    display-name: "&6Легендарное яйцо"
-    item-model: "ghostcandy:pet_egg_legendary"
+    display-name: '&6Легендарное яйцо'
+    item-model: ghostcandy:pet_egg_legendary
     contents-lore:
-      - "&7Внутри: Пепельный страж и Сахарный дух."
-      - "&7Питомцы открываются по очереди: сначала первый, затем второй."
-    rewards:
-      - mancubus
-      - ghost_wisp
-
+    - '&7Внутри: Пепельный страж и Сахарный дух.'
+    - '&7Открывается за один виртуальный ключ.'
 pet-display-names:
-  tiger: "&6Снежный тигр"
-  skeleton: "&fКостяной лучник"
-  blaze: "&6Пламенный дух"
-  sea_serpent: "&3Морской змей"
-  ravager: "&bКаменный громила"
-  vampire: "&cАлый вампир"
-  mancubus: "&6Пепельный страж"
-  ghost_wisp: "&dСахарный дух"
+  tiger: '&6Снежный тигр'
+  skeleton: '&fКостяной лучник'
+  blaze: '&6Пламенный дух'
+  sea_serpent: '&3Морской змей'
+  ravager: '&bКаменный громила'
+  vampire: '&cАлый вампир'
+  mancubus: '&6Пепельный страж'
+  ghost_wisp: '&dСахарный дух'
