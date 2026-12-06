@@ -1,0 +1,122 @@
+messages:
+  prefix: "&dGhostCandy &8» &r"
+  no-permission: "&cУ вас нет прав на это действие."
+  player-only: "&cЭта команда доступна только игроку."
+  usage: "&7Использование: &f/egg &7или &f/egg give <игрок> <common|rare|mythic|legendary|pickaxe> [количество]"
+  player-not-found: "&cИгрок должен быть в сети."
+  invalid-type: "&cНеизвестный тип. Используйте common, rare, mythic, legendary или pickaxe."
+  invalid-amount: "&cКоличество должно быть от 1 до 64."
+  given: "&aПредмет выдан игроку &f%player%&a."
+  inventory-full: "&eИнвентарь заполнен: лишний предмет выброшен рядом с вами."
+  reloaded: "&aНастройки GhostCandyEggs перезагружены."
+  no-eggs: "&cУ вас нет такого яйца. Купите его в разделе яиц магазина."
+  need-pickaxe: "&cДля открытия нужна золотая кирка для яиц. Купите её в магазине."
+  ecopets-missing: "&cEcoPets не найден или выключен. Открытие яиц временно недоступно."
+  opening: "&dКирка раскрывает яйцо..."
+  no-rewards: "&cДля этого яйца больше нет доступных питомцев. Яйцо не потрачено."
+  grant-failed: "&cНе удалось выдать питомца через EcoPets. Яйцо не потрачено. Проверьте консоль."
+  reward: "&aЯйцо открыто! &7Вы выбрали питомца: &f%pet%&a."
+  refunded: "&eОткрытие отменено. Яйцо возвращено в инвентарь."
+  pending-refund: "&eОдно яйцо было возвращено после прошлого выхода с сервера."
+  already-opening: "&eВы уже открываете яйцо."
+  already-have-pet: "&eЭтот питомец уже открыт у вас. Яйцо не потрачено."
+  key-status-yes: "&aКирка найдена — можно открывать яйца."
+  key-status-no: "&cКирка не найдена — сначала купите её в магазине."
+  info: "&7Выберите яйцо ниже. Для открытия нужна золотая кирка из магазина. Кирка не расходуется."
+
+items:
+  pickaxe-name: "&6Золотая кирка для яиц"
+  pickaxe-lore:
+    - "&7Специальный ключ для открытия яиц питомцев."
+    - "&7Не расходуется при открытии."
+    - ""
+    - "&eНужна в инвентаре при открытии."
+  no-pickaxe-name: "&cЗолотая кирка не куплена"
+  no-pickaxe-lore:
+    - "&7Купите кирку в разделе яиц магазина."
+  info-name: "&dКак открыть яйцо"
+  info-lore:
+    - "&7Выберите яйцо в верхней части меню."
+    - "&7Кирка должна находиться в инвентаре."
+    - "&7Кирка не тратится."
+    - ""
+    - "&7После анимации выберите одного из двух питомцев."
+  close-name: "&cЗакрыть"
+
+gui:
+  # Пять крупных иконок в шапке ресурспака: 4 яйца + кирка.
+  title-glyphs: ""
+  egg-slots:
+    common: 20
+    rare: 22
+    mythic: 24
+    legendary: 26
+  pickaxe-slot: 31
+  info-slot: 40
+  close-slot: 49
+  background-material: BLACK_STAINED_GLASS_PANE
+  title: "&8GhostCandy &7| &dЯйца питомцев"
+
+tiers:
+  common:
+    display-name: "&fОбычное яйцо"
+    item-model: "ghostcandy:pet_egg_common"
+    contents-lore:
+      - "&7Внутри: Снежный тигр и Костяной лучник."
+      - "&7После анимации выберите одного питомца."
+    rewards:
+      tiger: 1
+      skeleton: 1
+  rare:
+    display-name: "&bРедкое яйцо"
+    item-model: "ghostcandy:pet_egg_rare"
+    contents-lore:
+      - "&7Внутри: Пламенный дух и Морской змей."
+      - "&7После анимации выберите одного питомца."
+    rewards:
+      blaze: 1
+      sea_serpent: 1
+  mythic:
+    display-name: "&dМифическое яйцо"
+    item-model: "ghostcandy:pet_egg_mythic"
+    contents-lore:
+      - "&7Внутри: Каменный громила и Алый вампир."
+      - "&7После анимации выберите одного питомца."
+    rewards:
+      ravager: 1
+      vampire: 1
+  legendary:
+    display-name: "&6Легендарное яйцо"
+    item-model: "ghostcandy:pet_egg_legendary"
+    contents-lore:
+      - "&7Внутри: Пепельный страж и Сахарный дух."
+      - "&7После анимации выберите одного питомца."
+    rewards:
+      mancubus: 1
+      ghost_wisp: 1
+
+pet-display-names:
+  tiger: "&6Снежный тигр"
+  skeleton: "&fКостяной лучник"
+  blaze: "&6Пламенный дух"
+  sea_serpent: "&3Морской змей"
+  ravager: "&bКаменный громила"
+  vampire: "&cАлый вампир"
+  mancubus: "&6Пепельный страж"
+  ghost_wisp: "&dСахарный дух"
+
+choice-gui:
+  title: "Выбор питомца"
+  info-lore:
+    - "&7Выберите одного из двух питомцев."
+    - "&7После выбора яйцо будет потрачено."
+    - "&7Кирка остаётся у вас."
+
+animation:
+  ticks-per-frame: 7
+  # Порядок кадров берётся из уже существующих bitmap-шрифтов GhostCandy.
+  frames:
+    common: ["", "", "", "", "", ""]
+    rare: ["", "", "", "", "", ""]
+    mythic: ["", "", "", "", "", ""]
+    legendary: ["", "", "", "", "", ""]
