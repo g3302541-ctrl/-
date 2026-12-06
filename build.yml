@@ -25,6 +25,6 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: GhostCandyEggs-2.2.3
-          path: build/libs/GhostCandyEggs-2.2.3.jar
+          name: GhostCandyEggs-2.2.4
+          path: build/libs/GhostCandyEggs-2.2.4.jar
           if-no-files-found: error

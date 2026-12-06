@@ -45,7 +45,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
- * GhostCandyEggs 2.2.3 — Paper 1.21.4 / Java 21.
+ * GhostCandyEggs 2.2.4 — Paper 1.21.4 / Java 21.
  * /egg is laid out to match the egg shelf in /shop: same 54-slot grid, same exact
  * shop item-model identifiers, fixed slots, a large virtual pickaxe, and a guide book.
  * Eggs are physical inventory items; the pickaxe is a stack of virtual one-use keys.
@@ -54,7 +54,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
     private static final String[] TIERS = {"common", "rare", "mythic", "legendary"};
     // These are intentionally fixed to mirror DeluxeMenus shop_misc.yml exactly.
     private static final Map<String, Integer> MAIN_EGG_SLOTS = Map.of(
-            "common", 20, "rare", 22, "mythic", 24, "legendary", 26);
+            "common", 19, "rare", 21, "mythic", 23, "legendary", 25);
     private static final int MAIN_GUI_SIZE = 54;
     private static final int PICKAXE_SLOT = 40;
     private static final int GUIDE_SLOT = 53;
@@ -80,7 +80,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
         installMissingEcoPetsDefinitions();
         Bukkit.getPluginManager().registerEvents(this, this);
         if (getCommand("egg") != null) getCommand("egg").setExecutor(this::handleCommand);
-        getLogger().info("GhostCandyEggs 2.2.3 enabled. /egg uses the exact /shop egg shelf layout and shop_egg_* models.");
+        getLogger().info("GhostCandyEggs 2.2.4 enabled. /egg uses the exact /shop egg shelf layout and shop_egg_* models.");
     }
 
     @Override
@@ -288,7 +288,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
         ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
         // Must be identical to DeluxeMenus /shop; ignore stale gui.item-models from old configs.
-        applyItemModel(meta, "ghostcandy:shop_egg_" + tier);
+        applyItemModel(meta, "ghostcandy:eggmenu_egg_" + tier);
         String display = getConfig().getString("tiers." + tier + ".display-name", "&fЯйцо питомца");
         meta.setDisplayName(color(display));
         List<String> lore = new ArrayList<>();
@@ -305,10 +305,10 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
 
     /** The pickaxe icon exists only inside this GUI. No pickaxe ItemStack is ever given to a player. */
     private ItemStack createVirtualPickaxeDisplay(int charges) {
-        ItemStack item = new ItemStack(Material.PAPER);
+        // Big pickaxe when a charge exists, big barrier when there are none.
+        ItemStack item = new ItemStack(charges > 0 ? Material.PAPER : Material.BARRIER);
         ItemMeta meta = item.getItemMeta();
-        // Exact same large golden-pickaxe model used in /shop. This is only a display icon.
-        applyItemModel(meta, "ghostcandy:shop_egg_pickaxe");
+        applyItemModel(meta, charges > 0 ? "ghostcandy:eggmenu_pickaxe" : "ghostcandy:eggmenu_barrier");
         meta.setDisplayName(color(charges > 0
                 ? getConfig().getString("items.key-ready-name", "&6Виртуальная золотая кирка")
                 : getConfig().getString("items.key-locked-name", "&cВиртуальных ключей нет")));
