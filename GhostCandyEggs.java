@@ -45,12 +45,19 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
- * GhostCandyEggs 2.2.2 — Paper 1.21.4 / Java 21.
- * Eggs are physical inventory items. The pickaxe is a stack of virtual one-use keys.
- * GUI egg/pickaxe models deliberately reuse the exact models used by the DeluxeMenus shop.
+ * GhostCandyEggs 2.2.3 — Paper 1.21.4 / Java 21.
+ * /egg is laid out to match the egg shelf in /shop: same 54-slot grid, same exact
+ * shop item-model identifiers, fixed slots, a large virtual pickaxe, and a guide book.
+ * Eggs are physical inventory items; the pickaxe is a stack of virtual one-use keys.
  */
 public final class GhostCandyEggs extends JavaPlugin implements Listener {
     private static final String[] TIERS = {"common", "rare", "mythic", "legendary"};
+    // These are intentionally fixed to mirror DeluxeMenus shop_misc.yml exactly.
+    private static final Map<String, Integer> MAIN_EGG_SLOTS = Map.of(
+            "common", 20, "rare", 22, "mythic", 24, "legendary", 26);
+    private static final int MAIN_GUI_SIZE = 54;
+    private static final int PICKAXE_SLOT = 40;
+    private static final int GUIDE_SLOT = 53;
     private static final int HATCH_FRAME_COUNT = 11;
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
 
@@ -73,7 +80,7 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
         installMissingEcoPetsDefinitions();
         Bukkit.getPluginManager().registerEvents(this, this);
         if (getCommand("egg") != null) getCommand("egg").setExecutor(this::handleCommand);
-        getLogger().info("GhostCandyEggs 2.2.2 enabled. GUI uses the same shop_egg_* models; pickaxe is virtual and single-use.");
+        getLogger().info("GhostCandyEggs 2.2.3 enabled. /egg uses the exact /shop egg shelf layout and shop_egg_* models.");
     }
 
     @Override
@@ -236,56 +243,40 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
         }
 
         EggMenuHolder holder = new EggMenuHolder(uuid);
-        int size = validGuiSize(getConfig().getInt("gui.size", 54), 54);
-        Inventory inventory = Bukkit.createInventory(holder, size,
-                component(getConfig().getString("gui.title", "&8GhostCandy &7| &dЯйца питомцев")));
+        // Do not read old gui.* slot/model overrides here: old configs used the wrong
+        // positions/models and caused the tiny eggs, barriers and square title seen in-game.
+        Inventory inventory = Bukkit.createInventory(holder, MAIN_GUI_SIZE,
+                component("&8Магазин &7| &eЯйца"));
         holder.setInventory(inventory);
         fillMainMenu(inventory);
-        int headerSlot = getConfig().getInt("gui.header-slot", 4);
-        inventory.setItem(headerSlot, simpleItem(Material.AMETHYST_SHARD,
-                getConfig().getString("items.header-name", "&d&lGHOSTCANDY EGGS"),
-                getConfig().getStringList("items.header-lore")));
 
-        ConfigurationSection slots = getConfig().getConfigurationSection("gui.egg-slots");
         for (String tier : TIERS) {
-            int slot = slots == null ? defaultSlot(tier) : slots.getInt(tier, defaultSlot(tier));
-            if (slot < 0 || slot >= inventory.getSize()) continue;
+            int slot = MAIN_EGG_SLOTS.get(tier);
             holder.tierSlots.put(slot, tier);
             inventory.setItem(slot, createMenuEgg(tier, countEggs(player, tier)));
         }
 
-        int keySlot = getConfig().getInt("gui.pickaxe-slot", 40);
-        inventory.setItem(keySlot, createVirtualPickaxeDisplay(getVirtualKeyCharges(uuid)));
+        // Same slot and item model as the shop's golden pickaxe, but only a GUI icon.
+        inventory.setItem(PICKAXE_SLOT, createVirtualPickaxeDisplay(getVirtualKeyCharges(uuid)));
 
-        int infoSlot = getConfig().getInt("gui.info-slot", 49);
-        inventory.setItem(infoSlot, simpleItem(Material.ENCHANTED_BOOK,
-                getConfig().getString("items.info-name", "&dКак открыть яйцо"),
-                getConfig().getStringList("items.info-lore")));
-
-        int closeSlot = getConfig().getInt("gui.close-slot", 53);
-        inventory.setItem(closeSlot, simpleItem(Material.BARRIER,
-                getConfig().getString("items.close-name", "&cЗакрыть меню"),
-                List.of("&7Нажмите, чтобы закрыть меню.")));
+        // Keep the guide in the bottom-right corner like the shop. No barrier/close item.
+        inventory.setItem(GUIDE_SLOT, simpleItem(Material.ENCHANTED_BOOK,
+                "&dEGG GUIDE &8| &fКак открыть яйца?",
+                List.of(
+                        "&7Яйца остаются в инвентаре.",
+                        "&7Кирка виртуальная, в инвентарь не выдаётся.",
+                        "&7Один заряд открывает одно яйцо.",
+                        "&7Нажми на яйцо, чтобы начать анимацию.",
+                        "&7После анимации нажми «Забрать питомца»."
+                )));
 
         player.openInventory(inventory);
     }
 
     private void fillMainMenu(Inventory inventory) {
-        Material background = matchMaterial("gui.background-material", Material.BLACK_STAINED_GLASS_PANE);
-        Material trim = matchMaterial("gui.trim-material", Material.PURPLE_STAINED_GLASS_PANE);
-        ItemStack filler = simpleItem(background, " ", List.of());
-        ItemStack border = simpleItem(trim, " ", List.of());
-        for (int slot = 0; slot < inventory.getSize(); slot++) {
-            int row = slot / 9;
-            int col = slot % 9;
-            boolean edge = row == 0 || row == 5 || col == 0 || col == 8;
-            inventory.setItem(slot, edge ? border : filler);
-        }
-    }
-
-    private Material matchMaterial(String path, Material fallback) {
-        Material material = Material.matchMaterial(getConfig().getString(path, fallback.name()));
-        return material == null ? fallback : material;
+        // Keep real slots empty, like the clean /shop grid. No decorative glass,
+        // side-panel category icons, barriers, or invisible filler items.
+        inventory.clear();
     }
 
     private int validGuiSize(int requested, int fallback) {
@@ -293,20 +284,11 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
     }
 
 
-    private int defaultSlot(String tier) {
-        return switch (tier) {
-            case "common" -> 20;
-            case "rare" -> 22;
-            case "mythic" -> 24;
-            case "legendary" -> 26;
-            default -> 31;
-        };
-    }
-
     private ItemStack createMenuEgg(String tier, int amount) {
         ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
-        applyItemModel(meta, getConfig().getString("gui.item-models." + tier, "ghostcandy:shop_egg_" + tier));
+        // Must be identical to DeluxeMenus /shop; ignore stale gui.item-models from old configs.
+        applyItemModel(meta, "ghostcandy:shop_egg_" + tier);
         String display = getConfig().getString("tiers." + tier + ".display-name", "&fЯйцо питомца");
         meta.setDisplayName(color(display));
         List<String> lore = new ArrayList<>();
@@ -325,7 +307,8 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
     private ItemStack createVirtualPickaxeDisplay(int charges) {
         ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
-        applyItemModel(meta, getConfig().getString("gui.item-models.pickaxe", "ghostcandy:shop_egg_pickaxe"));
+        // Exact same large golden-pickaxe model used in /shop. This is only a display icon.
+        applyItemModel(meta, "ghostcandy:shop_egg_pickaxe");
         meta.setDisplayName(color(charges > 0
                 ? getConfig().getString("items.key-ready-name", "&6Виртуальная золотая кирка")
                 : getConfig().getString("items.key-locked-name", "&cВиртуальных ключей нет")));
@@ -600,11 +583,10 @@ public final class GhostCandyEggs extends JavaPlugin implements Listener {
             return;
         }
 
-        if (rawSlot == getConfig().getInt("gui.close-slot", 53)) {
-            player.closeInventory();
-        } else if (rawSlot == getConfig().getInt("gui.pickaxe-slot", 40)) {
+        if (rawSlot == PICKAXE_SLOT) {
             send(player, "key-status", "%amount%", String.valueOf(getVirtualKeyCharges(player.getUniqueId())));
         }
+        // GUIDE_SLOT is an information book only; it must never act as a close button.
     }
 
     @EventHandler

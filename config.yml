@@ -43,7 +43,6 @@ items:
   - '&7Один ключ открывает одно яйцо.'
   - '&7Нажмите на яйцо, чтобы начать анимацию.'
   - '&7После анимации нажмите «Забрать питомца».'
-  close-name: '&cЗакрыть меню'
   key-locked-name: '&cВИРТУАЛЬНЫЙ КЛЮЧ НЕ КУПЛЕН'
   key-ready-name: '&6&lЗОЛОТАЯ КИРКА &8(ВИРТУАЛЬНО)'
   header-name: '&d&lGHOSTCANDY &f&lEGGS'
@@ -51,7 +50,7 @@ items:
   - '&7Выберите яйцо, которое хотите открыть.'
   - '&7Каждое открытие требует один виртуальный ключ.'
 gui:
-  title: '&8GhostCandy &7| &d&lЯЙЦА ПИТОМЦЕВ'
+  title: '&8Магазин &7| &eЯйца'
   size: 54
   egg-slots:
     common: 20
@@ -59,17 +58,13 @@ gui:
     mythic: 24
     legendary: 26
   pickaxe-slot: 40
-  info-slot: 49
-  close-slot: 53
-  background-material: BLACK_STAINED_GLASS_PANE
-  trim-material: PURPLE_STAINED_GLASS_PANE
+  info-slot: 53
   item-models:
     common: ghostcandy:shop_egg_common
     rare: ghostcandy:shop_egg_rare
     mythic: ghostcandy:shop_egg_mythic
     legendary: ghostcandy:shop_egg_legendary
     pickaxe: ghostcandy:shop_egg_pickaxe
-  header-slot: 4
 hatch-gui:
   title: '&8GhostCandy &7| &d&lВСКРЫТИЕ ЯЙЦА'
   frame-slot: 13
