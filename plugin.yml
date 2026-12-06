@@ -1,0 +1,19 @@
+name: GhostCandyEggs
+version: 2.0.1
+main: net.ghostcandy.eggs.GhostCandyEggs
+api-version: '1.21'
+author: GhostCandy
+softdepend: [EcoPets]
+description: Русская система яиц питомцев GhostCandy с виртуальной киркой и GUI-вскрытием.
+commands:
+  egg:
+    description: Открыть меню яиц питомцев.
+    usage: /egg [give|take|reload]
+    aliases: [eggs]
+permissions:
+  ghostcandyeggs.use:
+    description: Позволяет открывать меню яиц.
+    default: true
+  ghostcandyeggs.admin:
+    description: Позволяет выдавать яйца, разблокировать виртуальную кирку и перезагружать плагин.
+    default: op
